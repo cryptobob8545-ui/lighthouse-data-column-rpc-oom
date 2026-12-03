@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "target": {
+    "status": "exited",
+    "exit_code": 137,
+    "oom_killed": true,
+    "memory": 32000000000,
+    "memory_swap": 0,
+    "http_curl_exit": 7
+  },
+  "control": {
+    "http_curl_exit": 0
+  },
+  "attackers": {
+    "attempted": 6,
+    "request_sent": 6
+  },
+  "oom_seen": true
+}

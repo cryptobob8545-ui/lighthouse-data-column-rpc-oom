@@ -1,0 +1,12 @@
+[package]
+name = "fef071-reviewer-attacker"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+futures = "0.3"
+libp2p = { git = "https://github.com/sigp/rust-libp2p.git", rev = "c774d4e71357d7cd2f792c4767d616d2dd369ee3", default-features = false, features = ["gossipsub", "identify", "macros", "noise", "secp256k1", "tcp", "tokio", "yamux"] }
+libp2p-stream = { git = "https://github.com/sigp/rust-libp2p.git", rev = "c774d4e71357d7cd2f792c4767d616d2dd369ee3" }
+snap = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
