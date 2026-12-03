@@ -498,7 +498,7 @@ main() {
   local peer_count="${PEER_COUNT:-$(default_peer_count "$target_memory_gib")}"
   local hold_seconds="${HOLD_SECONDS:-180}"
   local request_profile="${REQUEST_PROFILE:-mixed4}"
-  local range_extra_blocks="${RANGE_EXTRA_BLOCKS:-0}"
+  local range_extra_blocks="${RANGE_EXTRA_BLOCKS:-127}"
   local watch_seconds="${WATCH_SECONDS:-45}"
   local slow_read_interval_ms="${SLOW_READ_INTERVAL_MS:-0}"
   local slow_read_bytes="${SLOW_READ_BYTES:-0}"
@@ -592,10 +592,11 @@ main() {
     --argjson peers "$peer_count" \
     --argjson hold "$hold_seconds" \
     --arg profile "$request_profile" --argjson watch "$watch_seconds" \
+    --argjson range_extra_blocks "$range_extra_blocks" \
     --argjson second_pair_delay_ms "$second_pair_delay_ms" \
     --argjson peer_start_spacing_ms "$peer_start_spacing_ms" \
     --argjson cl_memory_limit_bytes "$cl_memory_limit_bytes" \
-    '{enclave:$enclave,docker_memory_bytes:$docker_memory,target_memory_bytes:$target_memory,peer_count:$peers,hold_seconds:$hold,request_profile:$profile,watch_seconds:$watch,second_pair_delay_ms:$second_pair_delay_ms,peer_start_spacing_ms:$peer_start_spacing_ms,cl_memory_limit_bytes:$cl_memory_limit_bytes}' \
+    '{enclave:$enclave,docker_memory_bytes:$docker_memory,target_memory_bytes:$target_memory,peer_count:$peers,hold_seconds:$hold,request_profile:$profile,watch_seconds:$watch,range_extra_blocks:$range_extra_blocks,second_pair_delay_ms:$second_pair_delay_ms,peer_start_spacing_ms:$peer_start_spacing_ms,cl_memory_limit_bytes:$cl_memory_limit_bytes}' \
     > "$OUT_DIR/run.json"
 
   echo "[info] building the locked attacker container from source"
@@ -656,6 +657,16 @@ main() {
     echo "[info] retained 21-blob fixture: root=$FIXTURE_ROOT slot=$FIXTURE_SLOT"
     create_range_fixtures
   fi
+  local dense_blocks
+  dense_blocks="$(jq -s '[.[] | select(.blob_count == 21)] | length' "$OUT_DIR/fixture/range-blocks.ndjson")"
+  if (( dense_blocks < 126 )); then
+    echo "[error] only $dense_blocks retained 21-blob blocks; this replay needs at least 126 in the 128-slot window" >&2
+    return 5
+  fi
+  jq --argjson dense_blocks "$dense_blocks" '. + {dense_21_blob_blocks:$dense_blocks}' \
+    "$OUT_DIR/run.json" > "$OUT_DIR/run.json.tmp"
+  mv "$OUT_DIR/run.json.tmp" "$OUT_DIR/run.json"
+  echo "[info] verified $dense_blocks retained 21-blob blocks in the request window"
   wait_for_url "http://127.0.0.1:${TARGET_HTTP_PORT}/eth/v1/beacon/headers/${FIXTURE_ROOT}" "$OUT_DIR/fixture/target-header-before-restart.json" 120
 
   docker logs "$TARGET_CONTAINER_ID" > "$OUT_DIR/logs/target-before-restart.log" 2>&1
