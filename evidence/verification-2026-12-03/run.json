@@ -1,0 +1,14 @@
+{
+  "enclave": "vec012private",
+  "docker_memory_bytes": 67424911360,
+  "target_memory_bytes": 32000000000,
+  "peer_count": 6,
+  "hold_seconds": 40,
+  "request_profile": "mixed4",
+  "watch_seconds": 65,
+  "range_extra_blocks": 127,
+  "second_pair_delay_ms": 10500,
+  "peer_start_spacing_ms": 2000,
+  "cl_memory_limit_bytes": 16000000000,
+  "dense_21_blob_blocks": 128
+}

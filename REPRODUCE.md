@@ -1,6 +1,6 @@
 # Reproduce the six-peer private-network result
 
-Use a Linux host with rootful Docker, cgroup v2, a running Kurtosis engine, Foundry `cast`, `jq`, Python 3, and enough RAM for a 32 GB target group plus the producer, control, and six sender containers. The recorded run used a 64 GB class Codespace host. This is an intentional OOM test of a container in a **private Kurtosis network**.
+Use a Linux host with rootful Docker, cgroup v2, a running Kurtosis engine, Foundry `cast`, `jq`, Python 3, and enough RAM for a 32 GB target group plus the producer, control, and six sender containers. The fresh replay used a 64 GB class Codespace host, Kurtosis CLI 1.23.0, Foundry `cast` 1.10.1, and ethereum-package 6.0.0. This is an intentional OOM test of a container in a **private Kurtosis network**.
 
 1. Start the pinned network and rehome the ordinary target EL+CL into a verified 32,000,000,000-byte, zero-swap cgroup. The script then sets a separate 16,000,000,000-byte Lighthouse container cap. The producer and control stay outside the target group.
 

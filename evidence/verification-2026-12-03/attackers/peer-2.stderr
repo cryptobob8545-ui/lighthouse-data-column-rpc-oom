@@ -1,0 +1,28 @@
+dialing target=16Uiu2HAmB3XGpiMV17FPdwAUPEmUoNzewa5PhD1JMmabEssXWdk3 local_peer=16Uiu2HAmGfQxWKTK7nySbB8kiuMcX3j5uuVZvrCYVjGCDZr8qfWx
+identify peer=16Uiu2HAmB3XGpiMV17FPdwAUPEmUoNzewa5PhD1JMmabEssXWdk3 agent=Lighthouse/v8.3.3-57c2abc/x86_64-linux protocol=eth2/1.0.0
+status_v2=true
+request_sent=true request_index=0 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_root/1/ssz_snappy rpc_bytes=7075 declared_responses=16384
+request_sent=true request_index=1 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_range/1/ssz_snappy rpc_bytes=88 declared_responses=16384
+slow_read_cycle=true request_index=1 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_root/1/ssz_snappy cycle=1 cycle_read=262144 total_read=262144
+slow_read_cycle=true request_index=2 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_range/1/ssz_snappy cycle=1 cycle_read=262144 total_read=262144
+request_sent=true request_index=2 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_root/1/ssz_snappy rpc_bytes=7075 declared_responses=16384
+request_sent=true request_index=3 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_range/1/ssz_snappy rpc_bytes=88 declared_responses=16384
+slow_read_cycle=true request_index=1 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_root/1/ssz_snappy cycle=2 cycle_read=262144 total_read=524288
+slow_read_cycle=true request_index=2 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_range/1/ssz_snappy cycle=2 cycle_read=262144 total_read=524288
+slow_read_cycle=true request_index=3 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_root/1/ssz_snappy cycle=1 cycle_read=262144 total_read=262144
+slow_read_cycle=true request_index=4 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_range/1/ssz_snappy cycle=1 cycle_read=262144 total_read=262144
+slow_read_cycle=true request_index=1 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_root/1/ssz_snappy cycle=3 cycle_read=262144 total_read=786432
+target_closed=true cause=Some(IO(Custom { kind: Other, error: Error(Closed) }))
+Task exception was never retrieved
+future: <Task finished name='Task-6' coro=<relay() done, defined at /opt/fef071/loopback_proxy.py:11> exception=ConnectionResetError(104, 'Connection reset by peer')>
+Traceback (most recent call last):
+  File "/opt/fef071/loopback_proxy.py", line 13, in relay
+    while data := await reader.read(64 * 1024):
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/streams.py", line 730, in read
+    await self._wait_for_data('read')
+  File "/usr/local/lib/python3.13/asyncio/streams.py", line 539, in _wait_for_data
+    await self._waiter
+  File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 1011, in _read_ready__data_received
+    data = self._sock.recv(self.max_size)
+ConnectionResetError: [Errno 104] Connection reset by peer

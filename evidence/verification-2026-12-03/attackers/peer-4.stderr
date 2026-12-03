@@ -1,0 +1,12 @@
+dialing target=16Uiu2HAmB3XGpiMV17FPdwAUPEmUoNzewa5PhD1JMmabEssXWdk3 local_peer=16Uiu2HAmTfjjw5qYSUpnFQ34ZAfiVcm24pwDpk1FDnMY61Nw25Rf
+identify peer=16Uiu2HAmB3XGpiMV17FPdwAUPEmUoNzewa5PhD1JMmabEssXWdk3 agent=Lighthouse/v8.3.3-57c2abc/x86_64-linux protocol=eth2/1.0.0
+status_v2=true
+request_sent=true request_index=0 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_root/1/ssz_snappy rpc_bytes=7075 declared_responses=16384
+request_sent=true request_index=1 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_range/1/ssz_snappy rpc_bytes=88 declared_responses=16384
+slow_read_cycle=true request_index=1 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_root/1/ssz_snappy cycle=1 cycle_read=262144 total_read=262144
+slow_read_cycle=true request_index=2 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_range/1/ssz_snappy cycle=1 cycle_read=262144 total_read=262144
+request_sent=true request_index=2 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_root/1/ssz_snappy rpc_bytes=7075 declared_responses=16384
+request_sent=true request_index=3 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_range/1/ssz_snappy rpc_bytes=88 declared_responses=16384
+slow_read_cycle=true request_index=1 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_root/1/ssz_snappy cycle=2 cycle_read=262144 total_read=524288
+slow_read_cycle=true request_index=2 protocol=/eth2/beacon_chain/req/data_column_sidecars_by_range/1/ssz_snappy cycle=2 cycle_read=262144 total_read=524288
+target_closed=true cause=Some(IO(Custom { kind: Other, error: Error(Closed) }))

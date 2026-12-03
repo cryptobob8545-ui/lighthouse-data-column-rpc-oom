@@ -16,6 +16,6 @@ Source-level contrast: [Teku](https://github.com/Consensys/teku/blob/7fae7891ead
 
 The sender, pinned private-network configuration, and scripts are in this repository. [REPRODUCE.md](REPRODUCE.md) gives the exact six-peer schedule and setup. The sender accepts only a loopback target; its relay accepts only private IPv4 backends. The harness obtains the target from its own Kurtosis enclave.
 
-The [six-peer evidence](evidence/README.md) includes the saved run parameters and OOM verdict. The 32 GB result is a separate test using the same mixed-request family; its raw harness is not part of this six-peer package.
+The [six-peer evidence](evidence/README.md) includes the saved run parameters and OOM verdict. A [fresh end-to-end replay from this repository](evidence/verification-2026-12-03/README.md) reproduced the six-peer OOM with 128 dense blocks and 22 transmitted requests. The 32 GB result is a separate test using the same mixed-request family; its raw harness is not part of this six-peer package.
 
 The tested target was `sigp/lighthouse@sha256:53f9063d98c3d3a2d290207873f019ea2298cfc02f8cd58d87c33b04aab856d1` (`Lighthouse/v8.3.3-57c2abc`). The 16 GB Lighthouse cap is an explicit test allocation, not a split mandated by [EIP-7870](https://eips.ethereum.org/EIPS/eip-7870#memory), which recommends 32 GB for a combined EL+CL full node.

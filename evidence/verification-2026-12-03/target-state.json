@@ -1,0 +1,9 @@
+{
+  "status": "exited",
+  "exit_code": 137,
+  "oom_killed": true,
+  "finished_at": "2026-12-03T23:53:34.330288836Z",
+  "docker_memory_limit_bytes": 16000000000,
+  "docker_memory_swap_limit_bytes": 16000000000,
+  "target_image": "sigp/lighthouse@sha256:53f9063d98c3d3a2d290207873f019ea2298cfc02f8cd58d87c33b04aab856d1"
+}

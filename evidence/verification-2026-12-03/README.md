@@ -1,0 +1,11 @@
+# Fresh public-repository replay, December 3, 2026 UTC
+
+Commit [`7549d93`](https://github.com/cryptobob8545-ui/lighthouse-data-column-rpc-oom/commit/7549d938aed86163c8d87ef6150c4680367da914) was checked out on a fresh 64 GB class Codespace. Its `prepare-private.sh` created the pinned Kurtosis network and placed the ordinary Lighthouse/Geth target under the 32,000,000,000-byte shared cgroup with zero swap. The runner checked the separate 16,000,000,000-byte Lighthouse cap. No public Ethereum peer was contacted.
+
+The fixture contained **128 consecutive blocks at slots 37–164, each with 21 blobs**. The target served a persisted custody column after its restart. Six distinct peers started two seconds apart and transmitted **22 of 24** scheduled mixed ByRoot/ByRange requests before the target died.
+
+Docker reported `status=exited`, `exit_code=137`, `OOMKilled=true` at `2026-12-03T23:53:34.330288836Z`, about **21 seconds** after the `23:53:13Z` attack marker. The target API failed, the independent control API answered, and the shared cgroup's `oom_kill` count rose from 0 to 1. The sampled shared-cgroup `memory.current` maximum was **16,091,770,880 bytes**; the OOM was caused by the separate 16 GB Lighthouse cap, not by reaching the 32 GB parent cap. The private enclave was retained for inspection, and the billable Codespace was stopped after evidence collection.
+
+The initial end-to-end attempt from the first public commit generated **only one** 21-blob block because the wrapper defaulted to zero extra range blocks. It transmitted all 24 requests but did not OOM; the target survived and the cgroup peak stayed under 10 GB. Commit `7549d93` set the correct 127 extra blocks and added a pre-attack density gate requiring at least 126 dense blocks. The positive replay above used that corrected setup. This difference is material to reproduction and explains the initial negative result.
+
+The files here retain the run manifest, summary, 128-block fixture index, timestamped logs for all six peers, memory samples, kernel OOM counters, target Docker state fields, and target/control API exit codes. The full unfiltered Docker inspection was kept out of this public repo; `target-state.json` contains the relevant selected fields.
