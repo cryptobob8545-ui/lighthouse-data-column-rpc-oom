@@ -2,7 +2,7 @@
 
 **Six ordinary peers OOM-killed an unmodified Lighthouse v8.3.3 beacon node in about 21 seconds.** The target had a 16,000,000,000-byte Lighthouse memory limit; Docker recorded `OOMKilled=true` and exit 137 while an independent control kept running. A separate private run OOM-killed Lighthouse with **12 peers under a 32,000,000,000-byte limit shared by Lighthouse and Geth**, with no Lighthouse-only cap. Lighthouse alone reached a sampled 29.72 GiB in that run.
 
-This is a **credible mainnet availability risk** for a major Ethereum consensus client. The sender uses ordinary, unprivileged peers and standard data-column request protocols against a stock release and an ordinary custody node. It needs no validator key or target administrative access. Repeating the failure across many nodes could disrupt consensus participation. We deliberately measured the OOM only on private networks; the six- and twelve-peer results are measured outcomes, while mainnet-scale impact is an inference.
+This is a **credible mainnet availability risk** for a major Ethereum consensus client. The sender uses ordinary, unprivileged peers and standard data-column request protocols against a stock release and an ordinary custody node. It needs no validator key or target administrative access. Repeating the failure across many nodes could disrupt consensus participation. We deliberately measured the OOM only on private networkk.
 
 ## What fails
 
